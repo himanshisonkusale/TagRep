@@ -17,3 +17,5 @@ Do a few. Tag a friend. A small-workout app where every rep moves your crew alon
 
 ## Credits
 React, Vite, GSAP, Lucide icons, qrcode-generator, MediaPipe Tasks Vision and its pose model (Google, Apache 2.0). Fonts: Big Shoulders Display and Manrope (SIL Open Font License). Built with Claude Code.
+
+Demo and launch films: made with Remotion. Music: "Anthem #01" by Eugenio Mininni (Mixkit). Recorded clicks from Mixkit and Kenney; the other effects were generated in code. The figure in the camera scene is the Xbot model (Mixamo, from the three.js examples).

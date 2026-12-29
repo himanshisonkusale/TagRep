@@ -6,5 +6,5 @@ export const LANDMARKS = [
   { at: 350, name: 'Night canteen' },
   { at: 500, name: 'Lake road' },
   { at: 750, name: 'Sunrise hill' },
-  { at: 1200, name: 'The far side of campus' },
+  { at: 1200, name: 'Far campus' },
 ]
