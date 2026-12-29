@@ -16,3 +16,6 @@ public/mediapipe/wasm/
 PRODUCT.md
 DESIGN.md
 .DS_Store
+# submission files, contain personal details
+deliverables/
+video/

@@ -32,7 +32,7 @@ button:disabled { opacity: 0.4; cursor: default; }
 /* type */
 h1 { font: 900 clamp(46px, 13vw, 54px)/0.9 var(--poster); text-transform: uppercase; letter-spacing: -0.005em; text-wrap: balance; }
 h1.huge { font-size: clamp(60px, 18vw, 74px); line-height: 0.86; }
-.words span { display: inline-block; white-space: pre; animation: land 0.7s var(--out) both; animation-delay: calc(var(--i) * 80ms); }
+.words span { display: inline-block; white-space: pre-wrap; max-width: 100%; overflow-wrap: anywhere; animation: land 0.7s var(--out) both; animation-delay: calc(var(--i) * 80ms); }
 @keyframes land { from { opacity: 0; transform: translateY(0.5em) rotate(4deg); filter: blur(8px); } }
 .lead { color: var(--dim); text-wrap: pretty; }
 .fine { color: var(--dim); font-size: 13px; }
