@@ -116,6 +116,7 @@ h1.huge { font-size: clamp(60px, 18vw, 74px); line-height: 0.86; }
 /* trail */
 .trail { width: 100%; overflow: visible; }
 .trail path { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.trail .trail-lead { stroke: var(--card-2); stroke-width: 1.5; }
 .trail-road { stroke: var(--card-2); stroke-width: 20; }
 .trail-done { stroke-width: 12; stroke-dasharray: 1; animation: draw 0.5s ease-out both; animation-delay: calc(var(--i) * 140ms); }
 @keyframes draw { from { stroke-dashoffset: 1; opacity: 0; } 1% { opacity: 1; } }
