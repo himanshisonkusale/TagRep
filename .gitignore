@@ -1,0 +1,20 @@
+node_modules/
+dist/
+.env*
+*.log
+# private: never publish
+docs/
+motion-design-references/
+.claude/
+CLAUDE.md
+.codegraph/
+*.zip
+.playwright-mcp/
+public/mediapipe/wasm/
+# written by the Amplify backend
+.amplify/
+amplify_outputs*
+# working notes, not part of the app
+PRODUCT.md
+DESIGN.md
+.DS_Store
