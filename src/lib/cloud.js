@@ -1,6 +1,5 @@
-// Talks to the backend. With no backend configured (a plain local run) the app stays browser-only.
-const outputs = Object.values(import.meta.glob('../../amplify_outputs.json', { eager: true, import: 'default' }))[0]
-export const API = import.meta.env.VITE_API_URL || outputs?.custom?.apiUrl || ''
+// Talks to api/user.js on the same site. A plain local run (npm run dev) has no server and stays browser-only.
+export const API = import.meta.env.VITE_API_URL || (import.meta.env.PROD ? '/api/user' : '')
 
 export const USERNAME = /^[a-z0-9_]{3,16}$/
 

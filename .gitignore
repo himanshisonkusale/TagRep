@@ -11,9 +11,7 @@ CLAUDE.md
 *.zip
 .playwright-mcp/
 public/mediapipe/wasm/
-# written by the Amplify backend
-.amplify/
-amplify_outputs*
+.vercel/
 # working notes, not part of the app
 PRODUCT.md
 DESIGN.md

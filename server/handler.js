@@ -1,34 +1,27 @@
 // claim a username, sync its history, or erase it. Each username is locked to one secret key.
 import { createHash, timingSafeEqual } from 'node:crypto'
-import { DeleteItemCommand, DynamoDBClient, GetItemCommand, PutItemCommand } from '@aws-sdk/client-dynamodb'
 
-export type Row = { hash: string; data: string }
-export type Store = {
-  get(u: string): Promise<Row | null>
-  put(u: string, row: Row, isNew: boolean): Promise<boolean> // false: a new name that is already taken
-  remove(u: string): Promise<void>
-}
-
+// store = { get(u), put(u, row, isNew) -> false when a new name is already taken, remove(u) }
 const MAX_BODY = 60_000
 const MAX_EVENTS = 150
 
-const reply = (statusCode: number, body: object) => ({ statusCode, headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) })
-const sha = (s: string) => createHash('sha256').update(s).digest('hex')
+const reply = (statusCode, body) => ({ statusCode, headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) })
+const sha = (s) => createHash('sha256').update(s).digest('hex')
 
-const valid = (d: any) =>
+const valid = (d) =>
   typeof d?.me?.id === 'string' && typeof d.me.name === 'string' && typeof d.crew?.crew === 'string' &&
-  Array.isArray(d.crew.events) && d.crew.events.every((e: any) => typeof e?.id === 'string' && Number.isInteger(e.day))
+  Array.isArray(d.crew.events) && d.crew.events.every((e) => typeof e?.id === 'string' && Number.isInteger(e.day))
 
 // two phones on one username: keep the sets from both
-function combine(saved: any, sent: any) {
-  const events = [...new Map([...saved.crew.events, ...sent.crew.events].map((e: any) => [e.id, e])).values()]
-    .sort((a: any, b: any) => a.day - b.day)
+function combine(saved, sent) {
+  const events = [...new Map([...saved.crew.events, ...sent.crew.events].map((e) => [e.id, e])).values()]
+    .sort((a, b) => a.day - b.day)
     .slice(-MAX_EVENTS)
   return { me: { id: saved.me.id, name: sent.me.name || saved.me.name }, crew: { ...saved.crew, events }, sound: sent.sound !== false }
 }
 
-export const makeHandler = (store: Store) => async (event: { body?: string; isBase64Encoded?: boolean }) => {
-  let req: any
+export const makeHandler = (store) => async (event) => {
+  let req
   try {
     const raw = event.isBase64Encoded ? Buffer.from(event.body ?? '', 'base64').toString() : event.body ?? ''
     if (raw.length > MAX_BODY) return reply(413, { error: 'too big' })
@@ -66,29 +59,3 @@ export const makeHandler = (store: Store) => async (event: { body?: string; isBa
   }
   return reply(400, { error: 'bad request' })
 }
-
-const db = new DynamoDBClient({})
-const TableName = process.env.TABLE
-
-export const handler = makeHandler({
-  async get(u) {
-    const { Item } = await db.send(new GetItemCommand({ TableName, Key: { u: { S: u } }, ConsistentRead: true }))
-    return Item ? { hash: Item.hash.S!, data: Item.data.S! } : null
-  },
-  async put(u, row, isNew) {
-    try {
-      await db.send(new PutItemCommand({
-        TableName,
-        Item: { u: { S: u }, hash: { S: row.hash }, data: { S: row.data }, updated: { S: new Date().toISOString() } },
-        ConditionExpression: isNew ? 'attribute_not_exists(u)' : 'attribute_exists(u)',
-      }))
-      return true
-    } catch (e: any) {
-      if (e.name === 'ConditionalCheckFailedException') return false
-      throw e
-    }
-  },
-  async remove(u) {
-    await db.send(new DeleteItemCommand({ TableName, Key: { u: { S: u } } }))
-  },
-})
